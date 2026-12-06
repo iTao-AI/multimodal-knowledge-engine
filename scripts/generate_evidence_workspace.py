@@ -362,23 +362,28 @@ def _observation_card(kind: str) -> str:
 
 
 def _consumer_card(kind: str) -> str:
+    release_docs = "https://github.com/iTao-AI/multimodal-knowledge-engine/blob/v0.1.7/docs"
     if kind == "failure":
         entries = (
-            ("CLI", "error contract · unchanged", "#cli"),
-            ("stdio MCP", "same failure fields", "#mcp"),
-            ("Compiled Library Export", "no Publication switch", "#export"),
+            ("CLI", "error contract · unchanged", "cli"),
+            ("stdio MCP", "same failure fields", "mcp"),
+            ("Compiled Library Export", "no Publication switch", "export"),
         )
     else:
         entries = (
-            ("CLI", "Search / Ask", "#cli"),
-            ("stdio MCP", "search_library_v1 · ask_library_v1", "#mcp"),
-            ("Compiled Library Export", "mke.evidence_ref.v1 JSONL", "#export"),
+            ("CLI", "Search / Ask", "cli"),
+            ("stdio MCP", "search_library_v1 · ask_library_v1", "mcp"),
+            ("Compiled Library Export", "mke.evidence_ref.v1 JSONL", "export"),
         )
     rows = "".join(
-        f'<a id="{_esc(anchor.removeprefix("#"))}" class="consumer-entry" href="{_esc(anchor)}">'
+        f'<a id="{anchor}" class="consumer-entry" href="{release_docs}/{route}">'
         f'<span class="consumer-name">{_esc(name)}</span><code>{_esc(value)}</code>'
         '<span class="entry-arrow" aria-hidden="true">↗</span></a>'
-        for name, value, anchor in entries
+        for (name, value, anchor), route in zip(
+            entries,
+            ("reference/cli.md", "reference/mcp-contract.md", "how-to/export-compiled-library.md"),
+            strict=True,
+        )
     )
     return f"""
 <section class="side-card consumer-card">
@@ -544,13 +549,14 @@ def _index_html() -> str:
     cards = "".join(
         f"""
 <a class="gallery-card" href="{_esc(name)}.html">
-  <div class="gallery-card-top"><span class="frame-number">0{index}</span><span class="gallery-format">1600×1000 PNG</span></div>
-  <h2>{_esc(frame.title)}</h2>
-  <p>{_esc(frame.description)}</p>
-  <span class="gallery-asset">{_esc(name)}.png <span aria-hidden="true">↗</span></span>
+  <img src="{_esc(name)}.png" width="1600" height="1000" alt="">
+  <div class="gallery-card-copy">
+    <h2>{_esc(frame.title)}</h2>
+    <p>{_esc(frame.description)}</p>
+  </div>
 </a>
 """
-        for index, (name, frame) in enumerate(zip(FRAME_NAMES, FRAME_SPECS, strict=True), start=1)
+        for name, frame in zip(FRAME_NAMES, FRAME_SPECS, strict=True)
     )
     return f"""<!doctype html>
 <html lang="{LOCALE}">
@@ -570,14 +576,29 @@ def _index_html() -> str:
         <span class="brand-mark">MKE</span>
         <span><span class="brand-kicker">Multimodal Knowledge Engine</span><strong>Evidence workspace</strong></span>
       </a>
-      <div class="topbar-meta"><span class="demo-badge">SYNTHETIC / DEMO</span><span class="topbar-version">showcase v1</span></div>
+      <div class="topbar-meta"><span class="demo-badge">Synthetic walkthrough</span></div>
     </header>
     <main id="main" class="app-width index-main">
-      <div class="index-hero"><span class="eyebrow">Documentation projection</span><h1>From source material to trusted Evidence</h1><p>Three static frames make the existing MKE contract legible: a Run validates candidate output, an active Publication becomes consumable, and incomplete work stops without changing the active set.</p></div>
-      <div class="gallery-grid">{cards}</div>
-      <section class="index-note"><span class="mini-icon">i</span><p>{_esc(SYNTHETIC_DISCLOSURE)} The frames reuse repository-authored proof/export fixture state and current contract field names; they do not add a runtime surface.</p></section>
+      <section class="index-hero" aria-labelledby="showcase-heading">
+        <div class="index-intro">
+          <h1 id="showcase-heading">Follow the evidence back to its source.</h1>
+          <p>See how MKE turns local documents and media into citations with exact pages or timestamps, and what happens when a Run cannot publish.</p>
+          <a class="index-cta" href="{FRAME_NAMES[0]}.html">Explore the workspace <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="index-preview">
+          <img src="{FRAME_NAMES[1]}.png" width="1600" height="1000" alt="Search walkthrough showing a timestamp citation with its source fingerprint, Publication revision and Run.">
+          <figcaption>A timestamp result with its source, Publication and Run</figcaption>
+        </figure>
+      </section>
+      <section aria-label="Evidence workspace walkthrough">
+        <div class="gallery-grid">{cards}</div>
+      </section>
+      <p class="index-note">{_esc(SYNTHETIC_DISCLOSURE)}</p>
     </main>
-    <footer class="footer app-width"><span>Source → Run → active Publication → Evidence → Consumer</span><span>1600×1000 canonical frames</span></footer>
+    <footer class="footer app-width">
+      <span>Source → Run → active Publication → Evidence → Consumer</span>
+      <a href="https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7">Stable release v0.1.7</a>
+    </footer>
   </div>
 </body>
 </html>
@@ -916,19 +937,25 @@ code {
 .footer { display: flex; justify-content: space-between; gap: 18px; padding: 19px 0 28px; color: var(--muted); font-size: 0.7rem; }
 .footer span:first-child { max-width: 850px; }
 
-.index-main { padding: 80px 0 42px; }
-.index-hero { max-width: 900px; }
+.index-main { padding-top: 54px; }
+.index-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 5vw, 74px); }
+.index-intro h1 { max-width: 13ch; margin: 0; font-size: clamp(2.5rem, 5.2vw, 5.25rem); line-height: 0.98; }
+.index-intro p { max-width: 44ch; margin: 20px 0 24px; color: var(--ink-soft); font-size: 1rem; }
+.index-cta { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 9px; background: var(--teal); color: var(--paper); font-weight: 700; }
+.index-cta:hover { background: #09635f; }
+.index-preview { min-width: 0; margin: 0; padding: 9px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: var(--shadow); }
+.index-preview img, .gallery-card img { display: block; width: 100%; height: auto; background: var(--canvas); }
+.index-preview img { border-radius: 10px; }
+.index-preview figcaption { padding: 9px 7px 3px; color: var(--muted); font-size: 0.75rem; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; margin-top: 42px; }
-.gallery-card { display: flex; min-width: 0; min-height: 260px; flex-direction: column; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); transition: transform 140ms ease, border-color 140ms ease; }
-.gallery-card:hover { border-color: #8cc9c1; transform: translateY(-3px); }
-.gallery-card-top { align-items: center; }
-.frame-number { color: var(--teal); font: 1.05rem "SFMono-Regular", Consolas, monospace; font-weight: 800; }
-.gallery-format { color: var(--muted); font: 0.68rem "SFMono-Regular", Consolas, monospace; }
-.gallery-card h2 { margin: 36px 0 8px; color: var(--navy); font-size: 1.2rem; letter-spacing: -0.025em; }
-.gallery-card p { margin: 0; color: var(--ink-soft); font-size: 0.82rem; }
-.gallery-asset { margin-top: auto; padding-top: 23px; color: var(--teal); font: 0.7rem "SFMono-Regular", Consolas, monospace; }
-.index-note { display: flex; gap: 12px; align-items: flex-start; max-width: 850px; margin-top: 28px; padding: 16px 18px; border: 1px solid #c5dedb; border-radius: 12px; background: var(--teal-soft); }
-.index-note p { margin: 0; color: #245a57; font-size: 0.8rem; }
+.gallery-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); transition: border-color 140ms ease; }
+.gallery-card:hover { border-color: var(--teal); }
+.gallery-card img { aspect-ratio: 5 / 2; object-fit: cover; object-position: center 30%; border-bottom: 1px solid var(--line); }
+.gallery-card-copy { padding: 16px 18px 20px; }
+.gallery-card h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.05rem; }
+.gallery-card p { margin: 0; color: var(--ink-soft); font-size: 0.86rem; }
+.index-note { margin: 24px 0 0; color: var(--muted); font-size: 0.82rem; }
+.index-page .footer a { color: var(--teal); text-decoration: underline; }
 
 @media (min-width: 1101px) {
   .topbar { min-height: 72px; }
@@ -971,9 +998,9 @@ code {
   .sidebar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .source-strip { align-items: stretch; flex-direction: column; gap: 15px; }
   .publication-pill { min-width: 0; padding-top: 14px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-card { min-height: 200px; }
-  .index-main { padding-top: 52px; }
+  .index-hero { grid-template-columns: minmax(0, 1fr); }
+  .gallery-grid { grid-template-columns: 1fr; margin-top: 24px; }
+  .index-main { padding-top: 36px; }
 }
 
 @media (max-width: 620px) {
@@ -984,8 +1011,7 @@ code {
   .brand strong { font-size: 0.88rem; }
   .demo-badge { padding: 4px 6px; font-size: 0.56rem; }
   .frame-heading { display: block; }
-  .frame-heading h1,
-  .index-hero h1 { font-size: 2.05rem; }
+  .frame-heading h1 { font-size: 2.05rem; }
   .back-link { display: inline-block; margin-top: 18px; }
   .lifecycle-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
   .lifecycle-step:last-child { grid-column: 1 / -1; }
