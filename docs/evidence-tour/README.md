@@ -1,9 +1,14 @@
 # Interactive Evidence tour
 
-Open [index.html](./index.html) from the source checkout. Copy the whole directory to run
+Open the [public tour](https://itao-ai.github.io/multimodal-knowledge-engine/) or open
+[index.html](./index.html) from the source checkout. Copy the whole directory to run
 the Chinese tour without a server. The exported [Viewer](./library-viewer.html) is also
 a standalone HTML file. Browser clipboard permissions vary. The tour offers selectable
 citation JSON when direct clipboard access is blocked.
+
+GitHub Pages publishes the allowlisted files from this directory on changes to the default
+branch. The site is a static replay from the source checkout. The runtime release is tracked
+separately in [Releases](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/latest).
 
 The tour replays one provider-free local capture using the checkout's MKE engine and
 real Compiled Library Export v3. Its PDF uses the [public document already recorded by

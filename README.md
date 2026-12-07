@@ -5,16 +5,16 @@
 Search local documents and media, then follow each result back to its page or timestamp.
 MKE gives people and Agents the same traceable Evidence through the CLI and stdio MCP.
 
-[Try the interactive Evidence tour (中文)](./docs/evidence-tour/index.html) ·
+[Try the interactive Evidence tour (中文)](https://itao-ai.github.io/multimodal-knowledge-engine/) ·
 [Explore the Evidence workspace](./docs/evidence-workspace/index.html) ·
 [Run the offline Viewer example](./docs/how-to/view-compiled-library.md) ·
 [Stable release v0.1.7](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7)
 
-[![Interactive Evidence tour showing a citation from a public PDF and the original page](./docs/how-to/assets/evidence-tour-pdf.png)](./docs/evidence-tour/index.html)
+[![Interactive Evidence tour showing a citation from a public PDF and the original page](./docs/how-to/assets/evidence-tour-pdf.png)](https://itao-ai.github.io/multimodal-knowledge-engine/)
 
-*Open [the tour](./docs/evidence-tour/index.html) from a source checkout. It pairs a public PDF
-and a repository video fixture with recorded Search, failed reprocessing, and no-match Ask
-results from the current source checkout. The tour and its Viewer run offline.*
+*The tour pairs a public PDF and a repository video fixture with recorded Search, failed
+reprocessing, and no-match Ask results from the current source checkout. The
+[tour source](./docs/evidence-tour/) also runs offline.*
 
 ## Read Local Sources And Copy Traceable Citations
 

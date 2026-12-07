@@ -1,0 +1,58 @@
+name: Evidence Tour Pages
+
+on:
+  pull_request:
+    paths:
+      - docs/evidence-tour/**
+      - .github/workflows/evidence-tour-pages.yml
+  push:
+    branches: [main]
+    paths:
+      - docs/evidence-tour/**
+      - .github/workflows/evidence-tour-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package Evidence tour
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Stage public files
+        shell: bash
+        run: |
+          site="$RUNNER_TEMP/evidence-tour-public"
+          mkdir "$site"
+          for file in index.html library-viewer.html tour.css tour.js capture.js pdf-page-4.jpg prc-data-security-law.pdf short-audio.mp4; do
+            source="docs/evidence-tour/$file"
+            test -f "$source" && test ! -L "$source" || exit 1
+            install -m 0644 "$source" "$site/$file"
+          done
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: ${{ runner.temp }}/evidence-tour-public
+
+  deploy:
+    name: Deploy Evidence tour
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: evidence-tour-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
