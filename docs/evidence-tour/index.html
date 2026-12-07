@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从公开 PDF 和视频精确定位，体验 MKE 如何保留可靠证据。">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tour.css">
+  <script src="capture.js" defer></script>
+  <script src="tour.js" defer></script>
+  <title>MKE · 可核对的证据</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到体验</a>
+  <header class="masthead wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>Multimodal<br>Knowledge Engine</span></a>
+    <nav aria-label="项目链接">
+      <a href="library-viewer.html">离线 Viewer <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/iTao-AI/multimodal-knowledge-engine">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker">MKE / 交互示例</p>
+      <h1 id="title">沿着引用，<br class="mobile-break">回到原始资料。</h1>
+      <p>从 PDF 原页和视频时间戳核对证据，再看导入失败或查无依据时，资料库会返回什么。</p>
+      <p class="origin-note">公开 PDF、仓库短视频和实际本地运行回执 · 静态回放，可离线使用</p>
+    </section>
+
+    <noscript><p class="no-script">交互回放需要 JavaScript。也可以直接<a href="prc-data-security-law.pdf#page=4">打开原始 PDF 第 4 页</a>。</p></noscript>
+    <section class="workbench" aria-label="证据回放" hidden>
+      <div class="scenario-picker" role="group" aria-label="选择回放场景">
+        <button data-scenario="cite" type="button" aria-pressed="true" aria-controls="cite">找到并核对证据</button>
+        <button data-scenario="failure" type="button" aria-pressed="false" aria-controls="failure">重处理失败</button>
+        <button data-scenario="empty" type="button" aria-pressed="false" aria-controls="empty">查询无匹配</button>
+      </div>
+
+      <section id="cite" class="scenario" aria-labelledby="result-heading">
+        <div class="source-picker" role="group" aria-label="选择原始资料">
+          <button data-source="pdf" type="button" aria-pressed="true">公开 PDF</button>
+          <button data-source="video" type="button" aria-pressed="false">视频片段</button>
+        </div>
+        <div class="pane-grid">
+          <article class="result-pane">
+            <p class="eyebrow">SEARCH <span aria-hidden="true">/</span> <span id="query"></span></p>
+            <h2 id="result-heading"></h2>
+            <p class="location" id="location"></p>
+            <blockquote id="excerpt"></blockquote>
+            <p id="excerpt-note" class="fine"></p>
+            <button class="primary" type="button" id="copy">复制完整证据引用 <span aria-hidden="true">↗</span></button>
+            <p id="copy-status" class="copy-status" role="status"></p>
+            <details id="citation-details">
+              <summary>查看引用字段</summary>
+              <label for="citation">mke.evidence_ref.v1</label>
+              <textarea id="citation" rows="8" readonly spellcheck="false"></textarea>
+            </details>
+          </article>
+          <figure class="origin-pane" id="pdf-origin">
+            <div class="figure-header">
+              <figcaption>PDF 第 4 页 · 上半页预览</figcaption>
+              <a href="prc-data-security-law.pdf#page=4" target="_blank" rel="noopener">打开原页 <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="page-preview" aria-label="打开原始 PDF 第 4 页" href="prc-data-security-law.pdf#page=4" target="_blank" rel="noopener">
+              <img src="pdf-page-4.jpg" width="962" height="740" alt="原 PDF 第 4 页上半页，第三十条列出风险评估和报告要求">
+            </a>
+          </figure>
+          <figure class="origin-pane" id="video-origin" hidden>
+            <div class="figure-header">
+              <figcaption>仓库视频样例</figcaption>
+              <button class="quiet" type="button" id="seek">播放引用片段 <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="timeline">
+              <div class="timeline-label"><span>视频时间轴</span><span id="playback-position">0.000 秒</span></div>
+              <div class="timeline-track" aria-hidden="true"><span></span></div>
+              <div class="timeline-bounds"><span>0.000</span><span>1.200</span><span>2.200 秒</span></div>
+              <audio id="media" controls preload="metadata" aria-label="仓库短视频的音轨"></audio>
+              <p class="fine" id="media-note" role="status">视频播放测试音。文字来自随视频提供的样例转录。</p>
+              <a href="short-audio.mp4" target="_blank" rel="noopener">打开样例视频 <span aria-hidden="true">↗</span></a>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="failure" class="scenario" aria-labelledby="failure-heading" hidden>
+        <div class="pane-grid">
+          <article class="result-pane">
+            <p class="eyebrow">RUN <span aria-hidden="true">/</span> 失败回放</p>
+            <h2 id="failure-heading">重处理失败，已发布证据仍可查。</h2>
+            <p>对同一份 PDF 启动第二个 Run，并在校验前注入失败。前后各执行一次相同检索，核对实际返回的已激活版本和证据身份。</p>
+            <button class="primary" type="button" id="show-failure">回放失败 Run <span aria-hidden="true">↗</span></button>
+            <button class="quiet" type="button" id="reset-failure" hidden>重置对照</button>
+            <p class="status-line" id="failure-status" role="status"></p>
+          </article>
+          <section class="compare-pane" aria-label="激活版本对照">
+            <div class="compare-grid">
+              <div class="compare-item">
+                <h3>重处理前</h3>
+                <p class="comparison" id="before-count"></p>
+                <p class="fine">检索返回的 Publication</p>
+                <code class="digest" id="before-publication"></code>
+              </div>
+              <div class="compare-item">
+                <h3>重处理后</h3>
+                <p id="after-placeholder" class="fine">回放后查看同一查询的实际结果。</p>
+                <div id="after-comparison" hidden>
+                  <p class="comparison" id="after-count"></p>
+                  <p class="fine">检索返回的 Publication</p>
+                  <code class="digest" id="after-publication"></code>
+                </div>
+              </div>
+            </div>
+            <dl class="receipt" id="failure-receipt" hidden>
+              <div><dt>run_state</dt><dd id="failed-state"></dd></div>
+              <div><dt>active_publication_impact</dt><dd id="failed-impact"></dd></div>
+              <div><dt>failed_run_id</dt><dd id="failed-run"></dd></div>
+              <div><dt>retained_evidence_id</dt><dd id="retained-evidence"></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <section id="empty" class="scenario" aria-labelledby="empty-heading" hidden>
+        <div class="pane-grid">
+          <article class="result-pane">
+            <p class="eyebrow">ASK <span aria-hidden="true">/</span> 无匹配</p>
+            <h2 id="empty-heading">资料中没有命中的证据。</h2>
+            <p>在本示例的两份已发布资料中查找一个刻意缺席的词。查看同一次 Ask 有哪些可供引用的材料。</p>
+            <p class="sample-query" id="empty-query"></p>
+            <button class="primary" type="button" id="show-empty">查看 Ask 回执 <span aria-hidden="true">↗</span></button>
+            <p class="status-line" id="empty-status" role="status"></p>
+          </article>
+          <section class="compare-pane" aria-labelledby="ask-receipt-heading">
+            <h3 id="ask-receipt-heading">Ask 回执</h3>
+            <p id="empty-placeholder" class="fine">回执将在这里展开。</p>
+            <dl class="receipt" id="empty-receipt" hidden>
+              <div><dt>answer_status</dt><dd id="answer-status"></dd></div>
+              <div><dt>evidence_count</dt><dd id="evidence-count"></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <p>PDF 来自<a href="https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202209/P020220905354467975796.pdf">国家铁路局公开文件</a>。Viewer 与回执来自当前源码，稳定发布为 <a href="https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7">v0.1.7</a>。</p>
+  </footer>
+</body>
+</html>

@@ -584,6 +584,7 @@ def _index_html() -> str:
           <h1 id="showcase-heading">Follow the evidence back to its source.</h1>
           <p>See how MKE turns local documents and media into citations with exact pages or timestamps, and what happens when a Run cannot publish.</p>
           <a class="index-cta" href="{FRAME_NAMES[0]}.html">Explore the workspace <span aria-hidden="true">↗</span></a>
+          <p><a href="../evidence-tour/index.html" lang="zh-Hans">打开交互证据示例</a></p>
         </div>
         <figure class="index-preview">
           <img src="{FRAME_NAMES[1]}.png" width="1600" height="1000" alt="Search walkthrough showing a timestamp citation with its source fingerprint, Publication revision and Run.">

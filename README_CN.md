@@ -5,13 +5,15 @@
 检索文档与媒体等本地原始资料，再沿每条结果回到对应页码或时间戳。MKE 通过 CLI 和 stdio MCP
 为读者与 Agent 提供同一套可追溯证据。
 
+[体验引用溯源与失败回放](./docs/evidence-tour/index.html) ·
 [浏览证据工作台](./docs/evidence-workspace/index.html) ·
 [运行离线 Viewer 样例](./docs/how-to/view-compiled-library.md) ·
 [稳定版 v0.1.7](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7)
 
-[![证据工作台展示 PDF 原页引用和 active Publication 详情](./docs/evidence-workspace/evidence-workspace-overview.png)](./docs/evidence-workspace/index.html)
+[![证据体验展示公开 PDF 第 4 页的引用与原页预览](./docs/how-to/assets/evidence-tour-pdf.png)](./docs/evidence-tour/index.html)
 
-*证据工作台使用仓库合成样例。下载源码后在浏览器打开该目录的 `index.html` 即可查看。*
+*下载源码后打开[体验页](./docs/evidence-tour/index.html)。它使用公开 PDF、仓库视频样例与当前源码
+的实际检索、重处理失败和 Ask 无匹配回执，可离线核对原文与复制引用。*
 
 ## 阅读本地资料并复制可追溯引用
 
@@ -73,6 +75,8 @@ Scoped Search 和单 Source CLI Ask 属于当前源码功能；MCP 仍为十五�
 
 <details>
 <summary>查看检索和恢复截图</summary>
+
+![证据工作台总览](./docs/evidence-workspace/evidence-workspace-overview.png)
 
 ![Evidence publication search](./docs/evidence-workspace/evidence-publication-search.png)
 

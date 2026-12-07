@@ -5,14 +5,16 @@
 Search local documents and media, then follow each result back to its page or timestamp.
 MKE gives people and Agents the same traceable Evidence through the CLI and stdio MCP.
 
+[Try the interactive Evidence tour (中文)](./docs/evidence-tour/index.html) ·
 [Explore the Evidence workspace](./docs/evidence-workspace/index.html) ·
 [Run the offline Viewer example](./docs/how-to/view-compiled-library.md) ·
 [Stable release v0.1.7](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7)
 
-[![Evidence workspace with a cited PDF page and active Publication details](./docs/evidence-workspace/evidence-workspace-overview.png)](./docs/evidence-workspace/index.html)
+[![Interactive Evidence tour showing a citation from a public PDF and the original page](./docs/how-to/assets/evidence-tour-pdf.png)](./docs/evidence-tour/index.html)
 
-*Evidence workspace walkthrough using synthetic repository fixtures. Open `index.html` from the
-checkout for the browser view.*
+*Open [the tour](./docs/evidence-tour/index.html) from a source checkout. It pairs a public PDF
+and a repository video fixture with recorded Search, failed reprocessing, and no-match Ask
+results from the current source checkout. The tour and its Viewer run offline.*
 
 ## Read Local Sources And Copy Traceable Citations
 
@@ -67,7 +69,7 @@ Scoped Search and scoped CLI Ask are current-checkout features; MCP stays at fif
 
 ### Normal and recovery frames
 
-These walkthrough frames use repository proof and export examples. Identifiers are illustrative.
+These walkthrough frames use synthetic repository proof and export examples. Identifiers are illustrative.
 Contract fields and lifecycle boundaries come from the implementation.
 
 - [Overview](./docs/evidence-workspace/evidence-workspace-overview.html) follows a PDF through the active Publication.
@@ -76,6 +78,8 @@ Contract fields and lifecycle boundaries come from the implementation.
 
 <details>
 <summary>View the search and recovery frames</summary>
+
+![Evidence workspace overview](./docs/evidence-workspace/evidence-workspace-overview.png)
 
 ![Evidence publication search](./docs/evidence-workspace/evidence-publication-search.png)
 

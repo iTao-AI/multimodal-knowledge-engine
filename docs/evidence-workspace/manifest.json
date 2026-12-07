@@ -55,7 +55,7 @@
   "locale": "en-US",
   "schema_version": "mke.evidence_showcase_manifest.v1",
   "source_commit": "1ede313f098e92621b59e8c3c1841c073d9ec9e3",
-  "source_tree_sha256": "dace8e22a8b7388b17c880f530168791198d62438f2bb598af02967b412b6b2b",
+  "source_tree_sha256": "bfdcd5a589c026da301610205bd248b5221d818340531f8fdfb6f7dcd0a197e3",
   "static_files": [
     "index.html",
     "showcase.css",
