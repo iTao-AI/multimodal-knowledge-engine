@@ -6,9 +6,10 @@ the Chinese tour without a server. The exported [Viewer](./library-viewer.html) 
 a standalone HTML file. Browser clipboard permissions vary. The tour offers selectable
 citation JSON when direct clipboard access is blocked.
 
-GitHub Pages publishes the allowlisted files from this directory on changes to the default
-branch. The site is a static replay from the source checkout. The runtime release is tracked
-separately in [Releases](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/latest).
+GitHub Pages publishes the allowlisted files from this directory. After CI passes on the
+default-branch commit, dispatch the `Evidence Tour Pages` workflow on `main`. The site is a
+static replay from the source checkout. The runtime release is tracked in
+[Releases](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/latest).
 
 The tour replays one provider-free local capture using the checkout's MKE engine and
 real Compiled Library Export v3. Its PDF uses the [public document already recorded by
