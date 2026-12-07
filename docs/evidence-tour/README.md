@@ -7,8 +7,9 @@ a standalone HTML file. Browser clipboard permissions vary. The tour offers sele
 citation JSON when direct clipboard access is blocked.
 
 GitHub Pages publishes the allowlisted files from this directory. After CI passes on the
-default-branch commit, dispatch the `Evidence Tour Pages` workflow on `main`. The site is a
-static replay from the source checkout. The runtime release is tracked in
+default-branch commit, dispatch the `Evidence Tour Pages` workflow on `main` with that full
+commit SHA as its `commit` input. The site is a static replay from the source checkout.
+The runtime release is tracked in
 [Releases](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/latest).
 
 The tour replays one provider-free local capture using the checkout's MKE engine and

@@ -6,6 +6,11 @@ on:
       - docs/evidence-tour/**
       - .github/workflows/evidence-tour-pages.yml
   workflow_dispatch:
+    inputs:
+      commit:
+        description: Full main commit SHA with successful CI
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -15,6 +20,16 @@ jobs:
     name: Package Evidence tour
     runs-on: ubuntu-latest
     steps:
+      - name: Verify requested main commit
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ inputs.commit }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_SHA" != "$EXPECTED_COMMIT" ]]; then
+            echo "The requested commit must match the current main commit."
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
