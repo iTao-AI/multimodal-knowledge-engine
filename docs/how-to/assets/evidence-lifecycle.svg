@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">MKE evidence lifecycle</title>
+  <desc id="desc">Local documents and media become Sources. An ingest Run must validate Evidence before a Publication switches. Search and Ask read active Evidence only. Failed or partial Runs preserve the prior Publication. SQLite holds domain state, Assets and Artifacts are immutable, and retrieval indexes are rebuildable.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#087269"/>
+    </marker>
+    <marker id="stop-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#985324"/>
+    </marker>
+    <style>
+      text { fill: #183148; font-family: system-ui, sans-serif; }
+      .brand { fill: #087269; font-size: 17px; font-weight: 700; letter-spacing: 1.4px; }
+      .title { font-size: 44px; font-weight: 760; letter-spacing: -1.2px; }
+      .node { font-size: 22px; font-weight: 700; }
+      .copy { fill: #385268; font-size: 15px; }
+      .section { fill: #385268; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+      .line { fill: none; stroke: #087269; stroke-width: 3; marker-end: url(#arrow); }
+      .stop-line { fill: none; stroke: #985324; stroke-width: 3; stroke-dasharray: 7 6; marker-end: url(#stop-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="#edf4f6"/>
+  <text x="48" y="58" class="brand">MULTIMODAL KNOWLEDGE ENGINE</text>
+  <text x="48" y="114" class="title">How citations become available</text>
+  <text x="48" y="174" class="section">LOCAL INGEST</text>
+  <text x="714" y="174" class="section">ACTIVE EVIDENCE</text>
+  <g fill="#fff" stroke="#b9cbd8" stroke-width="1.5">
+    <rect x="48" y="198" width="172" height="124" rx="14"/>
+    <rect x="258" y="198" width="182" height="124" rx="14"/>
+    <rect x="714" y="198" width="198" height="124" rx="14"/>
+    <rect x="950" y="198" width="202" height="124" rx="14"/>
+  </g>
+  <rect x="478" y="198" width="198" height="124" rx="14" fill="#d9f0e9" stroke="#65a596" stroke-width="1.5"/>
+  <g>
+    <text x="66" y="235" class="node">Source</text>
+    <text x="66" y="268" class="copy">Local document</text>
+    <text x="66" y="290" class="copy">or media</text>
+    <text x="276" y="235" class="node">Ingest Run</text>
+    <text x="276" y="268" class="copy">Extract and validate</text>
+    <text x="276" y="290" class="copy">candidate Evidence</text>
+    <text x="496" y="235" class="node">Publication</text>
+    <text x="496" y="268" class="copy">Validated Run switches</text>
+    <text x="496" y="290" class="copy">the active revision</text>
+    <text x="732" y="235" class="node">Search / Ask</text>
+    <text x="732" y="268" class="copy">Read active Evidence</text>
+    <text x="732" y="290" class="copy">with a page or timestamp</text>
+    <text x="968" y="235" class="node">Consumers</text>
+    <text x="968" y="268" class="copy">CLI and stdio MCP</text>
+    <text x="968" y="290" class="copy">share the contract</text>
+  </g>
+  <path class="line" d="M224 260h28"/>
+  <path class="line" d="M444 260h28"/>
+  <path class="line" d="M680 260h28"/>
+  <path class="line" d="M916 260h28"/>
+  <path class="stop-line" d="M348 327v38"/>
+  <path class="line" d="M812 327v38"/>
+  <rect x="48" y="375" width="628" height="106" rx="14" fill="#fff5eb" stroke="#d5ab8e"/>
+  <text x="69" y="414" class="node">Failed or partial Run</text>
+  <text x="69" y="449" class="copy">The prior active Publication remains available.</text>
+  <rect x="714" y="375" width="438" height="106" rx="14" fill="#fff" stroke="#b9cbd8"/>
+  <text x="735" y="414" class="node">Traceable citation</text>
+  <text x="735" y="449" class="copy">Source fingerprint · Publication revision · Run · locator</text>
+  <path d="M48 528h1104" fill="none" stroke="#b9cbd8"/>
+  <text x="48" y="568" class="section">DOMAIN STATE</text>
+  <text x="48" y="600" class="node">SQLite</text>
+  <text x="440" y="568" class="section">IMMUTABLE STORAGE</text>
+  <text x="440" y="600" class="node">Assets and Artifacts</text>
+  <text x="837" y="568" class="section">RETRIEVAL</text>
+  <text x="837" y="600" class="node">Rebuildable indexes</text>
+</svg>

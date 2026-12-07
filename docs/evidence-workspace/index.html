@@ -16,35 +16,54 @@
         <span class="brand-mark">MKE</span>
         <span><span class="brand-kicker">Multimodal Knowledge Engine</span><strong>Evidence workspace</strong></span>
       </a>
-      <div class="topbar-meta"><span class="demo-badge">SYNTHETIC / DEMO</span><span class="topbar-version">showcase v1</span></div>
+      <div class="topbar-meta"><span class="demo-badge">Synthetic walkthrough</span></div>
     </header>
     <main id="main" class="app-width index-main">
-      <div class="index-hero"><span class="eyebrow">Documentation projection</span><h1>From source material to trusted Evidence</h1><p>Three static frames make the existing MKE contract legible: a Run validates candidate output, an active Publication becomes consumable, and incomplete work stops without changing the active set.</p></div>
-      <div class="gallery-grid">
+      <section class="index-hero" aria-labelledby="showcase-heading">
+        <div class="index-intro">
+          <h1 id="showcase-heading">Follow the evidence back to its source.</h1>
+          <p>See how MKE turns local documents and media into citations with exact pages or timestamps, and what happens when a Run cannot publish.</p>
+          <a class="index-cta" href="evidence-workspace-overview.html">Explore the workspace <span aria-hidden="true">↗</span></a>
+          <p><a href="../evidence-tour/index.html" lang="zh-Hans">打开交互证据示例</a></p>
+        </div>
+        <figure class="index-preview">
+          <img src="evidence-publication-search.png" width="1600" height="1000" alt="Search walkthrough showing a timestamp citation with its source fingerprint, Publication revision and Run.">
+          <figcaption>A timestamp result with its source, Publication and Run</figcaption>
+        </figure>
+      </section>
+      <section aria-label="Evidence workspace walkthrough">
+        <div class="gallery-grid">
 <a class="gallery-card" href="evidence-workspace-overview.html">
-  <div class="gallery-card-top"><span class="frame-number">01</span><span class="gallery-format">1600×1000 PNG</span></div>
-  <h2>The Evidence workspace</h2>
-  <p>Raw material becomes consumable only after a Run validates Evidence into an active Publication.</p>
-  <span class="gallery-asset">evidence-workspace-overview.png <span aria-hidden="true">↗</span></span>
+  <img src="evidence-workspace-overview.png" width="1600" height="1000" alt="">
+  <div class="gallery-card-copy">
+    <h2>The Evidence workspace</h2>
+    <p>Raw material becomes consumable only after a Run validates Evidence into an active Publication.</p>
+  </div>
 </a>
 
 <a class="gallery-card" href="evidence-publication-search.html">
-  <div class="gallery-card-top"><span class="frame-number">02</span><span class="gallery-format">1600×1000 PNG</span></div>
-  <h2>Search returns a traceable result</h2>
-  <p>Search and Ask return Evidence with a Source fingerprint, Publication revision, Run, and page or timestamp locator.</p>
-  <span class="gallery-asset">evidence-publication-search.png <span aria-hidden="true">↗</span></span>
+  <img src="evidence-publication-search.png" width="1600" height="1000" alt="">
+  <div class="gallery-card-copy">
+    <h2>Search returns a traceable result</h2>
+    <p>Search and Ask return Evidence with a Source fingerprint, Publication revision, Run, and page or timestamp locator.</p>
+  </div>
 </a>
 
 <a class="gallery-card" href="evidence-insufficient-recovery.html">
-  <div class="gallery-card-top"><span class="frame-number">03</span><span class="gallery-format">1600×1000 PNG</span></div>
-  <h2>Incomplete work stops safely</h2>
-  <p>A failed or partial Run does not switch the active Publication, and insufficient Evidence stays an explicit closed result.</p>
-  <span class="gallery-asset">evidence-insufficient-recovery.png <span aria-hidden="true">↗</span></span>
+  <img src="evidence-insufficient-recovery.png" width="1600" height="1000" alt="">
+  <div class="gallery-card-copy">
+    <h2>Incomplete work stops safely</h2>
+    <p>A failed or partial Run does not switch the active Publication, and insufficient Evidence stays an explicit closed result.</p>
+  </div>
 </a>
 </div>
-      <section class="index-note"><span class="mini-icon">i</span><p>Synthetic/demo documentation projection only; identifiers are illustrative and are not runtime records or production data. The frames reuse repository-authored proof/export fixture state and current contract field names; they do not add a runtime surface.</p></section>
+      </section>
+      <p class="index-note">Synthetic/demo documentation projection only; identifiers are illustrative and are not runtime records or production data.</p>
     </main>
-    <footer class="footer app-width"><span>Source → Run → active Publication → Evidence → Consumer</span><span>1600×1000 canonical frames</span></footer>
+    <footer class="footer app-width">
+      <span>Source → Run → active Publication → Evidence → Consumer</span>
+      <a href="https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7">Stable release v0.1.7</a>
+    </footer>
   </div>
 </body>
 </html>

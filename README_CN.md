@@ -2,8 +2,18 @@
 
 [English](./README.md) | [中文](./README_CN.md)
 
-MKE 只有在 `Run` 把输入验证为 `active Publication` 后，才把本地原始资料变成可引用的
-`Evidence`；未完成的处理不会进入 `Search` 或 `Ask`。
+检索文档与媒体等本地原始资料，再沿每条结果回到对应页码或时间戳。MKE 通过 CLI 和 stdio MCP
+为读者与 Agent 提供同一套可追溯证据。
+
+[体验引用溯源与失败回放](https://itao-ai.github.io/multimodal-knowledge-engine/) ·
+[浏览证据工作台](./docs/evidence-workspace/index.html) ·
+[运行离线 Viewer 样例](./docs/how-to/view-compiled-library.md) ·
+[稳定版 v0.1.7](https://github.com/iTao-AI/multimodal-knowledge-engine/releases/tag/v0.1.7)
+
+[![证据体验展示公开 PDF 第 4 页的引用与原页预览](./docs/how-to/assets/evidence-tour-pdf.png)](https://itao-ai.github.io/multimodal-knowledge-engine/)
+
+*演示使用公开 PDF、仓库视频样例与当前源码的实际检索、重处理失败和 Ask 无匹配回执。[演示源码](./docs/evidence-tour/)
+也可离线运行、核对原文与复制引用。*
 
 ## 阅读本地资料并复制可追溯引用
 
@@ -32,9 +42,8 @@ PDF 可以显式选择 Source v2 和 Export v3，查看文本／光栅图像的�
 
 ## Evidence workspace / 证据工作台
 
-Multimodal Knowledge Engine 是一个本地优先、可由 Agent 调用的 `Evidence` 引擎，用来导入、检索和
-询问文档与媒体。它把来源处理、`Publication` 激活、检索和面向 Agent 的接口收在同一个可验证的
-本地应用边界内。
+导入 `Run` 完成来源处理并验证 `Evidence` 后激活 `Publication`，`Search` 和 `Ask` 读取已激活的集合。
+导入失败或尚未完成时，原有 `Publication` 继续可用。
 
 ### 当前默认分支状态
 
@@ -60,11 +69,22 @@ Scoped Search 和单 Source CLI Ask 属于当前源码功能；MCP 仍为十五�
 这些页面仅用于展示仓库维护的 synthetic/demo proof/export 状态；其中的标识符是示意值，契约字段和
 生命周期边界来自当前实现。
 
-![Evidence workspace overview](./docs/evidence-workspace/evidence-workspace-overview.png)
+- [总览](./docs/evidence-workspace/evidence-workspace-overview.html) 展示 PDF 如何进入 active Publication。
+- [检索与溯源](./docs/evidence-workspace/evidence-publication-search.html) 从时间戳引用追溯到 Source 和 Run。
+- [恢复](./docs/evidence-workspace/evidence-insufficient-recovery.html) 展示失败的 Run 如何保留原有 active Publication。
+
+<details>
+<summary>查看检索和恢复截图</summary>
+
+![证据工作台总览](./docs/evidence-workspace/evidence-workspace-overview.png)
 
 ![Evidence publication search](./docs/evidence-workspace/evidence-publication-search.png)
 
 ![Evidence insufficient recovery](./docs/evidence-workspace/evidence-insufficient-recovery.png)
+
+</details>
+
+![证据生命周期、发布条件和下游消费边界](./docs/how-to/assets/evidence-lifecycle.svg)
 
 ### 四条工程判断
 
