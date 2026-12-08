@@ -52,8 +52,18 @@ def _text(relative: str) -> str:
     return (ROOT / relative).read_text(encoding="utf-8")
 
 
-def _normalized(relative: str) -> str:
-    return " ".join(_text(relative).split())
+_ARCHIVE_MAP = {
+    "README.md": "docs/reference/contracts-and-history.md",
+    "README_CN.md": "docs/reference/contracts-and-history-cn.md",
+}
+
+
+def _normalized(relative_path: str) -> str:
+    text = (ROOT / relative_path).read_text(encoding="utf-8")
+    if relative_path in _ARCHIVE_MAP:
+        assert _ARCHIVE_MAP[relative_path] in text
+        text = text + "\n" + (ROOT / _ARCHIVE_MAP[relative_path]).read_text(encoding="utf-8")
+    return " ".join(text.split())
 
 
 def test_readmes_and_docs_index_make_compiled_library_export_discoverable() -> None:

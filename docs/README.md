@@ -11,6 +11,9 @@ auditing implementation history.
 - [v0.1.6 Release Notes](./releases/v0.1.6.md) — atomic PDF intake-report publication and the
   current completeness-aware local stdio MCP Agent
   path, exact active Evidence recovery, and deterministic equal-score ordering.
+<details>
+<summary>Historical Release Notes (v0.1.0 – v0.1.5)</summary>
+
 - [v0.1.5 Release Notes](./releases/v0.1.5.md) — historical completeness-aware MCP contract
   closeout.
 - [v0.1.4 Release Notes](./releases/v0.1.4.md)
@@ -18,6 +21,8 @@ auditing implementation history.
 - [v0.1.2 Release Notes](./releases/v0.1.2.md)
 - [v0.1.1 Release Notes](./releases/v0.1.1.md)
 - [v0.1.0 Release Notes](./releases/v0.1.0.md)
+
+</details>
 - [Verify The Release](./how-to/verify-release.md)
 - [Getting Started](./tutorials/getting-started.md)
 - [Run The Local Product Proof](./how-to/run-local-product-proof.md)
@@ -57,6 +62,7 @@ do not change Search, Ask, MCP, owner startup, Publication, ingestion, or runtim
 
 - [Architecture](./explanation/architecture.md)
 - [Public Contracts](./reference/contracts.md)
+- [Contracts & Version History Reference](./reference/contracts-and-history.md) ([中文](./reference/contracts-and-history-cn.md)) — consolidated `v0.1.3`–`v0.1.7` release proofs, CLI/MCP contract details, export notes, and historical Source Discovery records.
 - [CLI Reference](./reference/cli.md)
 - [Search Within One Active Source](./how-to/search-within-one-source.md)
 - [Ask Within One Active Source](./how-to/ask-within-one-source.md) — bounded Evidence-only CLI Ask
@@ -168,6 +174,7 @@ how-to guides, reference docs, and ADRs.
 Use the verified bootstrap commands in the [Getting Started tutorial](./tutorials/getting-started.md)
 before changing product behavior. Follow the [contributor workflow](./how-to/contribute.md) for
 risk-based verification, pull requests, and safe task-owned cleanup.
+
 ## MCP completeness
 
 - [Canonical MCP contract](./reference/mcp-contract.md)

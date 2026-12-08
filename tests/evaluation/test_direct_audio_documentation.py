@@ -13,8 +13,18 @@ APPROVED_CLAIM = (
 )
 
 
+_ARCHIVE_MAP = {
+    "README.md": "docs/reference/contracts-and-history.md",
+    "README_CN.md": "docs/reference/contracts-and-history-cn.md",
+}
+
+
 def _text(relative: str) -> str:
-    return (ROOT / relative).read_text(encoding="utf-8")
+    text = (ROOT / relative).read_text(encoding="utf-8")
+    if relative in _ARCHIVE_MAP:
+        assert _ARCHIVE_MAP[relative] in text
+        text = text + "\n" + (ROOT / _ARCHIVE_MAP[relative]).read_text(encoding="utf-8")
+    return text
 
 
 def _normalized(relative: str) -> str:

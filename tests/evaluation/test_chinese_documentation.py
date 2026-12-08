@@ -14,12 +14,18 @@ def test_first_run_block_is_synchronized() -> None:
     ):
         assert FIRST_RUN in (ROOT / relative).read_text()
 
+    archives = {
+        "README.md": "docs/reference/contracts-and-history.md",
+        "README_CN.md": "docs/reference/contracts-and-history-cn.md",
+    }
     for relative in ("README.md", "README_CN.md", "docs/README.md"):
+        text = (ROOT / relative).read_text(encoding="utf-8")
+        if relative in archives:
+            assert archives[relative] in text
+            text = text + "\n" + (ROOT / archives[relative]).read_text(encoding="utf-8")
         assert (
-            "docs/how-to/run-chinese-retrieval-evaluation.md"
-            in (ROOT / relative).read_text()
-            or "./how-to/run-chinese-retrieval-evaluation.md"
-            in (ROOT / relative).read_text()
+            "docs/how-to/run-chinese-retrieval-evaluation.md" in text
+            or "./how-to/run-chinese-retrieval-evaluation.md" in text
         )
 
 
