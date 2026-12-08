@@ -28,14 +28,43 @@ a:hover { color: var(--ink); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding-block: .5rem;
   border-bottom: 1px solid var(--line);
 }
 .brand, .masthead nav { display: flex; align-items: center; gap: .65rem; }
 .brand { font-size: .78rem; line-height: 1.2; font-weight: 750; color: var(--ink); text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; background: var(--ink); color: #fbf9ee; font: 700 1.15rem Georgia, serif; border-radius: 5px; }
 .masthead nav a { min-height: 44px; display: grid; grid-auto-flow: column; align-items: center; gap: .25rem; font-size: .84rem; font-weight: 650; text-decoration: none; }
-.masthead nav { gap: 1.15rem; }
+.masthead nav { gap: 1rem; flex-wrap: wrap; }
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: #e7eee8;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-switch button {
+  min-height: 32px;
+  padding: .2rem .55rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button[aria-pressed=true] {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--teal);
+  box-shadow: 0 1px 3px #1a403214;
+}
 
 .intro { padding: clamp(32px, 5vw, 64px) 0 26px; }
 .kicker, .eyebrow { font: 700 .79rem/1.45 var(--mono); letter-spacing: .07em; color: var(--teal); margin: 0 0 .8rem; }
@@ -70,7 +99,9 @@ h1 { font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif; font-size: c
 .location { margin-top: .65rem; font: 700 .88rem/1.4 var(--mono); color: var(--teal); }
 blockquote { margin: 1.2rem 0 .65rem; border-left: 3px solid var(--teal); padding: .35rem 0 .35rem .85rem; font-size: clamp(1rem, 1.65vw, 1.12rem); line-height: 1.65; }
 .fine, .copy-status, .status-line { color: var(--muted); font-size: .81rem; line-height: 1.55; }
-.primary { margin-top: 1.05rem; min-height: 44px; border-radius: 7px; border: 1px solid var(--teal); color: white; background: var(--teal); font-weight: 720; padding: .5rem .75rem; }
+.action-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.05rem; }
+.action-row .primary { margin-top: 0; }
+.primary { margin-top: 1.05rem; min-height: 44px; border-radius: 7px; border: 1px solid var(--teal); color: white; background: var(--teal); font-weight: 720; padding: .5rem .85rem; }
 .primary:hover { background: #0e514a; }
 .primary span { margin-left: .25rem; }
 .status-line:not(:empty), .copy-status:not(:empty) { margin-top: .6rem; }
