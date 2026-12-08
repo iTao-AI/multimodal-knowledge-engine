@@ -132,7 +132,7 @@ UV_OFFLINE=1 uv run python scripts/generate_evidence_workspace.py --verify
 
 ## System Architecture
 
-SQLite is the local domain source of truth; retrieval indexes are rebuildable projections; original Assets and exported Artifacts remain immutable. Python SDK, CLI, and the local `stdio` MCP server (`10` tools in stable `v0.1.7`, `15` tools on current `main`) share one application service contract, and Search/Ask read only published `active Publications`:
+SQLite is the local domain source of truth; retrieval indexes are rebuildable projections; original Assets and exported Artifacts remain immutable. Python SDK, CLI, and the local `stdio` MCP server (`10` tools in stable `v0.1.7`, `15` tools on current `main`) share one application service contract (including completeness-aware `search_library_v2` and exact-read `read_evidence_v1`), and Search/Ask read only published `active Publications`:
 
 ```mermaid
 flowchart TB
@@ -181,5 +181,6 @@ MKE uses versioned evaluation suites to govern retrieval changes — rejecting c
 
 ## Documentation & License
 
+- [Release notes](./docs/releases/v0.1.7.md)
 - [Documentation Map](./docs/README.md) · [Architecture](./docs/explanation/architecture.md) · [Use MKE as Local MCP](./docs/how-to/use-mke-mcp.md) · [Offline Library Viewer](./docs/how-to/view-compiled-library.md) · [Retrieval Evaluation](./docs/how-to/run-retrieval-evaluation.md) · [Agent Governance (AGENTS.md)](./AGENTS.md) · [Security](./SECURITY.md)
 - License: [MIT](./LICENSE)

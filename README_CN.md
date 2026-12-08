@@ -129,7 +129,7 @@ UV_OFFLINE=1 uv run python scripts/generate_evidence_workspace.py --verify
 
 ## 系统架构
 
-SQLite 是本地知识库的领域事实源，检索索引为可重建投影，原始 Assets 与导出 Artifacts 保持不可变；Python SDK、CLI 与本地 `stdio` MCP（`v0.1.7` 稳定版为 `10` 个工具，当前 `main` 源码为 `15` 个工具）共享同一应用服务契约，Search 与 Ask 只读取已发布的 `active Publications`：
+SQLite 是本地知识库的领域事实源，检索索引为可重建投影，原始 Assets 与导出 Artifacts 保持不可变；Python SDK、CLI 与本地 `stdio` MCP（`v0.1.7` 稳定版为 `10` 个工具，当前 `main` 源码为 `15` 个工具）共享同一应用服务契约（包含完整性感知的 `search_library_v2` 与精确回读的 `read_evidence_v1`），Search 与 Ask 只读取已发布的 `active Publications`：
 
 ```mermaid
 flowchart TB
@@ -178,5 +178,6 @@ MKE 用版本化评测集指导检索演进，不因方法更复杂就强行推�
 
 ## 文档导航与开源许可
 
+- [Release notes](./docs/releases/v0.1.7.md)
 - [文档地图](./docs/README.md) · [系统架构](./docs/explanation/architecture.md) · [本地 MCP 使用指南](./docs/how-to/use-mke-mcp.md) · [离线资料库查看器](./docs/how-to/view-compiled-library.md) · [检索评测指南](./docs/how-to/run-retrieval-evaluation.md) · [研发规范 (AGENTS.md)](./AGENTS.md) · [安全说明](./SECURITY.md)
 - License: [MIT](./LICENSE)

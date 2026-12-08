@@ -123,8 +123,8 @@ def test_recovery_frame_distinguishes_agent_consumer_branches() -> None:
 def test_readmes_surface_mcp_consumer_branch_decisions() -> None:
     proof_link = "./docs/how-to/run-mcp-context-completeness-proof.md"
     for name, detail_heading in (
-        ("README.md", "## Detailed contracts and history"),
-        ("README_CN.md", "## Detailed contracts and history / 详细契约与历史"),
+        ("README.md", "## System Architecture"),
+        ("README_CN.md", "## 系统架构"),
     ):
         text = (ROOT / name).read_text(encoding="utf-8")
         first_layer = text[: text.index(detail_heading)]
@@ -178,13 +178,13 @@ def test_readmes_embed_canonical_frames_once_in_approved_order() -> None:
     for name, detail_heading, judgment_heading, quick_heading in (
         (
             "README.md",
-            "## Detailed contracts and history",
+            "## System Architecture",
             "### Four engineering judgments",
             "## Quick Verify",
         ),
         (
             "README_CN.md",
-            "## Detailed contracts and history / 详细契约与历史",
+            "## 系统架构",
             "### 四条工程判断",
             "## 快速验证",
         ),
@@ -204,7 +204,7 @@ def test_readmes_embed_canonical_frames_once_in_approved_order() -> None:
 
 def test_readme_cn_first_layer_is_naturalized_without_changing_contract_terms() -> None:
     text = (ROOT / "README_CN.md").read_text(encoding="utf-8")
-    first_layer = text[: text.index("## Detailed contracts and history / 详细契约与历史")]
+    first_layer = text[: text.index("## 系统架构")]
     for phrase in (
         "本地原始资料",
         "来源处理",
@@ -247,12 +247,12 @@ def test_readmes_put_showcase_lifecycle_before_detail() -> None:
         "README.md": (
             "## Evidence workspace",
             "## Quick Verify",
-            "## Detailed contracts and history",
+            "## System Architecture",
         ),
         "README_CN.md": (
             "## Evidence workspace / 证据工作台",
             "## 快速验证",
-            "## Detailed contracts and history / 详细契约与历史",
+            "## 系统架构",
         ),
     }
     for name, expected_headings in headings.items():
