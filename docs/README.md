@@ -23,6 +23,7 @@ auditing implementation history.
 - [v0.1.0 Release Notes](./releases/v0.1.0.md)
 
 </details>
+
 - [Verify The Release](./how-to/verify-release.md)
 - [Getting Started](./tutorials/getting-started.md)
 - [Run The Local Product Proof](./how-to/run-local-product-proof.md)
