@@ -663,7 +663,9 @@ def _audit_readme_presentation(root: Path) -> list[Violation]:
                 )
             )
         combined_text = _readme_with_archive(root, file_name, text)
-        if "```mermaid" not in combined_text or not _contains_all_terms(combined_text, diagram_terms):
+        if "```mermaid" not in combined_text or not _contains_all_terms(
+            combined_text, diagram_terms
+        ):
             violations.append(
                 Violation(
                     file=file_name,
