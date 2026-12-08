@@ -9,6 +9,13 @@ DETERMINISTIC_ORDER_HOW_TO = Path(
     "docs/how-to/run-deterministic-retrieval-order-proof.md"
 )
 README = Path("README.md")
+README_ARCHIVE = Path("docs/reference/contracts-and-history.md")
+
+
+def _readme_with_archive() -> str:
+    root_text = README.read_text(encoding="utf-8")
+    assert "docs/reference/contracts-and-history.md" in root_text
+    return root_text + "\n" + README_ARCHIVE.read_text(encoding="utf-8")
 DOCS_INDEX = Path("docs/README.md")
 SPEC = Path("docs/superpowers/specs/2026-07-12-consumer-ready-source-pack-proof-design.md")
 PLAN = Path("docs/superpowers/plans/2026-07-12-consumer-ready-source-pack-proof-implementation.md")
@@ -364,7 +371,7 @@ def test_consumer_source_pack_docs_state_exact_output_ownership_boundary() -> No
 
 
 def test_consumer_source_pack_navigation_is_minimal_and_discoverable() -> None:
-    readme = README.read_text(encoding="utf-8")
+    readme = _readme_with_archive()
     docs_index = DOCS_INDEX.read_text(encoding="utf-8")
 
     assert f"[Run The Consumer Source-Pack Proof](./{HOW_TO_LINK})" in readme
@@ -384,7 +391,7 @@ def test_consumer_source_pack_docs_preserve_release_candidate_boundary() -> None
         "\n".join(
             (
                 HOW_TO.read_text(encoding="utf-8"),
-                README.read_text(encoding="utf-8"),
+                _readme_with_archive(),
                 DOCS_INDEX.read_text(encoding="utf-8"),
             )
         )
@@ -427,7 +434,7 @@ def test_documentation_contract_rejects_mutations(mutation: Callable[[str], str]
     assert mutated != how_to
     assert documentation_violations(
         mutated,
-        README.read_text(encoding="utf-8"),
+        _readme_with_archive(),
         DOCS_INDEX.read_text(encoding="utf-8"),
     )
 
@@ -435,7 +442,7 @@ def test_documentation_contract_rejects_mutations(mutation: Callable[[str], str]
 def test_current_documentation_contract_has_no_violations() -> None:
     assert documentation_violations(
         HOW_TO.read_text(encoding="utf-8"),
-        README.read_text(encoding="utf-8"),
+        _readme_with_archive(),
         DOCS_INDEX.read_text(encoding="utf-8"),
     ) == []
 
@@ -443,7 +450,7 @@ def test_current_documentation_contract_has_no_violations() -> None:
 @pytest.mark.parametrize(
     ("surface", "claim"),
     (
-        (README, "This is the final tagged `v0.1.4` Release wheel."),
+        (README_ARCHIVE, "This is the final tagged `v0.1.4` Release wheel."),
         (DOCS_INDEX, "This is a PyPI artifact."),
     ),
     ids=("readme-final-wheel", "docs-index-pypi"),
@@ -459,6 +466,6 @@ def test_navigation_contract_rejects_affirmative_claims(surface: Path, claim: st
 
     assert documentation_violations(
         HOW_TO.read_text(encoding="utf-8"),
-        mutated if surface == README else README.read_text(encoding="utf-8"),
+        mutated if surface == README_ARCHIVE else _readme_with_archive(),
         mutated if surface == DOCS_INDEX else DOCS_INDEX.read_text(encoding="utf-8"),
     )

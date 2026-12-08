@@ -199,6 +199,22 @@ def _version_from_init(text: str) -> str | None:
     return match.group(1) if match else None
 
 
+
+README_CONTRACT_ARCHIVES = {
+    "README.md": "docs/reference/contracts-and-history.md",
+    "README_CN.md": "docs/reference/contracts-and-history-cn.md",
+}
+
+
+def _readme_with_archive(root: Path, file_name: str, text: str) -> str:
+    archive_rel = README_CONTRACT_ARCHIVES.get(file_name)
+    if not archive_rel:
+        return text
+    archive_path = root / archive_rel
+    if archive_rel in text and archive_path.is_file():
+        return text + "\n\n" + archive_path.read_text(encoding="utf-8")
+    return text
+
 def _contains_all_terms(text: str, terms: Iterable[str]) -> bool:
     normalized_text = " ".join(text.split())
     return all(" ".join(term.split()) in normalized_text for term in terms)
@@ -646,7 +662,10 @@ def _audit_readme_presentation(root: Path) -> list[Violation]:
                     message="README must start with the shared English/Chinese language switch",
                 )
             )
-        if "```mermaid" not in text or not _contains_all_terms(text, diagram_terms):
+        combined_text = _readme_with_archive(root, file_name, text)
+        if "```mermaid" not in combined_text or not _contains_all_terms(
+            combined_text, diagram_terms
+        ):
             violations.append(
                 Violation(
                     file=file_name,
@@ -656,9 +675,9 @@ def _audit_readme_presentation(root: Path) -> list[Violation]:
             )
         labels = verified_table_labels[file_name]
         if (
-            labels["heading"] not in text
-            or labels["header"] not in text
-            or not _contains_all_terms(text, verified_terms_by_file[file_name])
+            labels["heading"] not in combined_text
+            or labels["header"] not in combined_text
+            or not _contains_all_terms(combined_text, verified_terms_by_file[file_name])
         ):
             violations.append(
                 Violation(
@@ -667,7 +686,7 @@ def _audit_readme_presentation(root: Path) -> list[Violation]:
                     message=labels["message"],
                 )
             )
-        if not _contains_all_terms(text, engineering_depth_terms_by_file[file_name]):
+        if not _contains_all_terms(combined_text, engineering_depth_terms_by_file[file_name]):
             violations.append(
                 Violation(
                     file=file_name,
@@ -1581,7 +1600,7 @@ def _audit_consumer_smoke_wheel_selection(
     exact_wheel = f"dist/{_CURRENT_WHEEL}"
     for file_name in files:
         text = _read_text(root, file_name)
-        current_text = text
+        current_text = _readme_with_archive(root, file_name, text)
         if file_name == "docs/how-to/verify-release.md" and "## Stage 1" in text:
             current_text = text.split("## Stage 1", maxsplit=1)[1]
             if "## Completed v0.1.6 Release Record" in current_text:

@@ -42,6 +42,7 @@ def test_dense_embedding_docs_are_discoverable_and_comparison_only() -> None:
         _read(relative)
         for relative in (
             "README.md",
+            "docs/reference/contracts-and-history.md",
             "docs/README.md",
             "docs/reference/cli.md",
             "docs/explanation/architecture.md",
