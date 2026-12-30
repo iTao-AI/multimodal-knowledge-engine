@@ -143,6 +143,10 @@ def _dispatch_command(
     if args.command == "library" and args.library_command == "export":
         return _handle_library_export(parser, args, raw_argv)
     _validate_command_options(parser, args, raw_argv)
+    if args.command == "revisit":
+        from mke.interfaces.revisit import run_revisit
+
+        return run_revisit(parser, args)
     if args.command in {"sources", "source", "evidence"}:
         return _handle_source_discovery(parser, args)
     if args.command in {"search", "ask"}:
@@ -1236,6 +1240,13 @@ def _search(engine: KnowledgeEngine, query: str) -> int:
             safe_causes=MIXED_CJK_OPERATION_SAFE_CAUSES,
         )
         return 1
+    if not matches and len(query.strip()) <= 3:
+        print(
+            "No ranked hits. Try literal search in your permitted Sources: "
+            "mke --db <db> revisit --source-id <id> --literal <term> --json "
+            "(or --listen for original pages). See mke revisit --help.",
+            file=sys.stderr,
+        )
     _print_evidence_matches(matches)
     return 0
 

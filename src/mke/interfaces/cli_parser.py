@@ -60,6 +60,23 @@ def build_cli_parser() -> argparse.ArgumentParser:
     _register_mcp(subcommands)
     _register_transcription(subcommands)
     _register_embedding(subcommands)
+    revisit = subcommands.add_parser(
+        "revisit", help="literal search, reopen a citation or read original pages locally",
+        allow_abbrev=False,
+    )
+    scope = revisit.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--all-active", action="store_true")
+    scope.add_argument("--source-id", action="append", help="repeat for permitted Sources only")
+    action = revisit.add_mutually_exclusive_group(required=True)
+    action.add_argument("--literal")
+    action.add_argument("--reference", help="note or mke1 token, use - for stdin")
+    action.add_argument("--note", metavar="-", help="read a whole note from stdin (-)")
+    action.add_argument("--listen", action="store_true", help="temporary loopback reader")
+    revisit.add_argument("--original-root", type=Path, help="permitted PDF directory for --listen")
+    revisit.add_argument("--limit", type=int, default=6)
+    revisit.add_argument("--offset", type=int, default=0)
+    revisit.add_argument("--snapshot")
+    revisit.add_argument("--json", action="store_true", dest="json_output")
     return parser
 
 

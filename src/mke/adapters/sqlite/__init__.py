@@ -1380,8 +1380,17 @@ class SQLiteStore:
         observation, _ = self._read_and_validate_active_publication_rows()
         return observation
 
+    def revisit_rows(
+        self, source_ids: tuple[str, ...] | None, anchors: tuple[str, ...]
+    ) -> tuple[str, list[sqlite3.Row], dict[str, sqlite3.Row]]:
+        """One read-only transaction. Only explicit anchors can see published history."""
+        from mke.adapters.sqlite.revisit import select_rows
+
+        observation, _ = self._read_and_validate_active_publication_rows(source_ids)
+        return select_rows(self._connection, observation, source_ids, anchors)
+
     def _read_and_validate_active_publication_rows(
-        self,
+        self, source_ids: tuple[str, ...] | None = None,
     ) -> tuple[ActivePublicationObservation, list[sqlite3.Row]]:
         library_error = "implicit local Library ownership is invalid"
         graph_error = "active Publication provenance graph is invalid"
@@ -1399,8 +1408,17 @@ class SQLiteStore:
         ):
             raise ManifestValidationError(library_error)
         library_id = self._require_sqlite_text(libraries[0]["library_id"], library_error)
+        # The dedicated reader filters before validation, counts and materialization.
+        # Existing consumers retain the whole-Library graph by default.
+        selection = ""
+        if source_ids is not None:
+            if not source_ids or len(source_ids) > 128:
+                raise ValueError("invalid reader scope")
+            marks = ",".join("?" for _ in source_ids)
+            selection = f" AND sources.source_id IN ({marks})"
+        params = (library_id, *(source_ids or ()))
         source_counts = self._connection.execute(
-            """
+            f"""
             SELECT COUNT(*) AS source_count,
                    COALESCE(SUM(CASE WHEN library_id = ? THEN 1 ELSE 0 END), 0)
                      AS owned_source_count,
@@ -1408,9 +1426,9 @@ class SQLiteStore:
                      CASE WHEN active_publication_id IS NOT NULL THEN 1 ELSE 0 END
                    ), 0)
                      AS active_pointer_count
-            FROM sources
+            FROM sources WHERE 1=1 {selection}
             """,
-            (library_id,),
+            params,
         ).fetchone()
         assert source_counts is not None
         source_count = self._require_sqlite_int(
@@ -1425,7 +1443,7 @@ class SQLiteStore:
         if owned_source_count != source_count:
             raise ManifestValidationError(library_error)
         rows = self._connection.execute(
-            """
+            f"""
             SELECT sources.source_id, sources.library_id, sources.active_publication_id,
                    sources.active_revision, sources.display_name,
                    assets.sha256 AS source_sha256, assets.media_type,
@@ -1446,13 +1464,15 @@ class SQLiteStore:
             LEFT JOIN runs ON runs.run_id = publications.run_id
             LEFT JOIN run_manifests ON run_manifests.run_id = runs.run_id
             LEFT JOIN evidence ON evidence.run_id = publications.run_id
-            WHERE sources.library_id = ? AND sources.active_publication_id IS NOT NULL
+            WHERE sources.library_id = ? AND sources.active_publication_id IS NOT NULL {selection}
             GROUP BY sources.source_id
             ORDER BY sources.source_id
             """
             ,
-            (library_id,),
+            params,
         ).fetchall()
+        if source_ids and active_pointer_count != len(source_ids):
+            raise EvidenceNotFoundError
         if active_pointer_count != len(rows):
             raise ManifestValidationError(graph_error)
         active_evidence_count = 0

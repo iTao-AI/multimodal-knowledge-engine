@@ -15,6 +15,9 @@ contract paths.
 
 ## HTTP
 
+The temporary `revisit --listen` browser session has a private loopback transport.
+The following product API remains separate.
+
 Status: planned. HTTP is not part of the current local CLI/MCP proof.
 
 ```text
@@ -38,6 +41,7 @@ Status:
 | `mke --db <path> sources list` | current source checkout | Active Source catalog with bounded authenticated pagination. |
 | `mke --db <path> source browse <source_id> --publication-id <id>` | current source checkout | Ordered active page/timestamp Evidence and producing-Run coverage. |
 | `mke --db <path> evidence read <evidence_id>` | current source checkout | Exact stored UTF-8 text with digest and citation lineage; automatic chunk traversal. |
+| `mke --db <path> revisit` | current checkout | [Literal text and scoped comparison](cli.md#revisit) or an explicit temporary loopback reading session. |
 | `mke --db <path> search <query>` | implemented in PR 2, extended in E3-F | Searches active Publication Evidence through the selected owner-startup strategy. |
 | `mke --db <path> run get <run_id>` | implemented in PR 3, extended in D1 | Prints Run state, retry lineage, PDF intake summary when present, and append-only Run events. |
 | `mke proof run` | implemented in D2 | Runs the deterministic product proof harness across CLI-equivalent application behavior and MCP contract behavior. |
@@ -388,3 +392,83 @@ Decorative raster images count as present; vectors and image meaning remain unob
 read-only databases are not migrated or backfilled. See the
 [native proof](../how-to/observe-pdf-extraction-scope.md) and
 [ADR-0015](../decisions/0015-pdf-extraction-observations.md).
+
+## Quotation comparison
+
+`from mke.revisit import compare` is the public checkout import. The caller separately
+authorizes the original and supplies only verified, currently permitted active Evidence.
+Use one row per Evidence, with a native browse entry's `evidence` descriptor and its
+complete exact-read `text`. Match all descriptor fields, authority and chunks upstream.
+Never pass an unfiltered Library and filter the results afterward.
+
+```python
+from mke.revisit import compare
+
+original = {"evidence": old_descriptor, "text": old_text}
+notice = {"evidence": notice_descriptor, "text": notice_text}
+sentence = "灯架、灯具入库扫码后，可自动恢复可租状态。"
+start = old_text.index(sentence)
+result = compare(original=original, active=[original, notice], query="扫码",
+                 start=start, end=start + len(sentence), limit=2)
+for candidate in result["candidates"]:
+    print("Match", candidate["overlap"], candidate["evidence"]["locator"])
+    quote = candidate["quotation"]
+    if quote is not None:
+        print("Suggested quotation", quote["text"])
+```
+
+Only include the original in `active` if it belongs to the current permitted sequence.
+The import opens no store or file. It verifies UTF-8 length and SHA-256, descriptor structure,
+selection bounds and per-Source edition consistency. It cannot independently grant access,
+check active status, authenticate the supplier or verify a physical original. Supply a list
+or tuple. Missing scope is an error. Empty scope yields zero candidates. Invalid inputs,
+duplicate Evidence IDs, excess budgets and stale continuation raise `ValueError`.
+Omitting required keywords raises `TypeError`.
+
+The JSON-ready `mke.revisit.v1` result has `original` (descriptor, original query, quoted text,
+zero-based half-open Unicode code point offsets, text verification and state), `scope`,
+`candidates`, `returned`, `available`, `next_offset` and `limitations`.
+`historical_only` means the anchor is outside the supplied active sequence.
+The additive `selection_context` field describes the original in context. Its `start`, `end`
+and `text` bound the enclosing sentence span. If it exceeds 512 code points, keep at most
+96 extra code points on each side. `omitted_before` and `omitted_after` indicate a partial
+selection within that span. `clipped_before`, `clipped_after` and `clipped` describe any
+additional truncation of the context window. Only `original.text` is the selected quotation.
+The context has no effect on matching, identity or rank.
+
+The scope snapshot covers the quotation, query, offsets and permitted descriptors, including
+text digests. Counts describe supplied Sources, records and UTF-8 bytes. Limits are 2,000
+records, 8 MiB in total, 256 KiB per text, 1–512 selected characters and a 1–128 character query.
+A page contains 1–10 results when available, default six. To continue, repeat the request
+with `offset=result["next_offset"]` and `snapshot=result["scope"]["snapshot"]` until null.
+Restart on change. This continuation carries no authorization.
+
+Use `candidate["quotation"]` for a suggested citation. It contains `text`, `start` and `end`
+within the exact candidate Evidence. A common substring can omit a negation. For example,
+“可直接入场。” can occur in “雨天的南门不可直接入场。” Never copy `overlap` or `excerpt` as
+the suggested citation. They are match diagnostics. Automatic selection expands through the
+sentence terminator and closing quotes, preserves a single line wrap and stops at a paragraph
+break. If this exceeds 512 code points, `quotation` is null. Read the full Evidence and
+explicitly select an appropriate range. A selected span may still need surrounding context.
+An explicit selection always keeps its exact offsets on reopening.
+
+Every candidate carries its exact descriptor, overlap, first match start, excerpt and
+`query_hit`. The longest exact slice with at least three letters or digits wins, earliest in the
+candidate on ties. Failing that, the literal query is eligible. The `basis` field distinguishes
+`selection` from `query`. Sort by descending case-folded alphanumeric length, descending exact
+length, ascending content fingerprint, locator start and Evidence ID. Show the first occurrence
+of each case-folded alphanumeric wording before repeats. The heuristic can miss paraphrases
+or favor boilerplate. It makes no claim about graphic content, unexamined material or validity.
+
+See the [executable example](../how-to/revisit-evidence.md), [CLI](cli.md#revisit),
+[closed JSON schemas](../../tests/fixtures/revisit-v1/cli-response-schema.json) and
+[ADR-0018](../decisions/0018-evidence-revisit.md).
+
+## Whole-note consumers
+
+The [local note CLI](cli.md#whole-note) reads several references in one explicitly
+authorized Library snapshot. It preserves order and partial results and reuses the
+comparison above. No change to the Python import, native tools, or single-citation
+response is required. A host opting in must support the new envelope and exit 3,
+retain the indicated gaps and review the selected outgoing quotations. Use the
+existing Python operation on separately authorized records for narrower grants.

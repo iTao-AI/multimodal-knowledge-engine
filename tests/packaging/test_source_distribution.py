@@ -24,9 +24,18 @@ def test_sdist_excludes_local_execution_records_in_managed_checkout(
     public = root / "docs/how-to/public-guide.md"
     public.parent.mkdir(parents=True)
     public.write_text("Public guide\n", encoding="utf-8")
-    for name in ("artifacts/native-case/receipt.json", ".superpowers/sdd/progress.md"):
+    excluded = (
+        "artifacts/native-case/receipt.json",
+        ".superpowers/sdd/progress.md",
+        "mke.sqlite",
+        "sub/demo.sqlite3",
+        "demo.sqlite-wal",
+        "sub/notes.db",
+        "sub/notes.db-shm",
+    )
+    for name in excluded:
         marker = root / name
-        marker.parent.mkdir(parents=True)
+        marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text("local execution record\n", encoding="utf-8")
 
     output = tmp_path / "sdist"
@@ -43,3 +52,4 @@ def test_sdist_excludes_local_execution_records_in_managed_checkout(
     assert "src/mke/__init__.py" in members
     assert "docs/how-to/public-guide.md" in members
     assert not any(name.startswith(("artifacts/", ".superpowers/")) for name in members)
+    assert not set(excluded).intersection(members)

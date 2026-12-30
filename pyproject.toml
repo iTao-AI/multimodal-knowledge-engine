@@ -43,7 +43,10 @@ dev = [
 packages = ["src/mke"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/artifacts/", "/.superpowers/"]
+exclude = [
+  "/artifacts/", "/.superpowers/",
+  "*.sqlite", "*.sqlite3", "*.db", "*.sqlite-*", "*.sqlite3-*", "*.db-*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

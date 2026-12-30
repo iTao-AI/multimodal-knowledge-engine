@@ -24,3 +24,9 @@ For the current Source discovery/read workflow, start with
 [completed plan](./plans/2026-10-01-source-discovery-read-implementation.md) and
 [final local review](./reviews/2026-10-01-source-discovery-read-review.md) record implementation
 history; their placement does not imply release publication.
+
+## Revisit a quotation
+
+The [approved local design](specs/2026-12-30-evidence-revisit-design.md) and
+[completed implementation plan](plans/2026-12-30-evidence-revisit-implementation.md) cover a short
+literal search, verified original pages, and a second reading against a changing collection.

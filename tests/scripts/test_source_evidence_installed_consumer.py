@@ -6,6 +6,8 @@ import hashlib
 import importlib
 import json
 import os
+import shlex
+import subprocess
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -16,6 +18,27 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/source_evidence_installed_consumer.py"
+
+
+def write_test_command(path: Path, body: str) -> None:
+    # A kernel shebang splits on whitespace even inside a quoted interpreter path.
+    command = shlex.join([sys.executable, "-c", body])
+    path.write_text(f'#!/bin/sh\nexec {command} "$@"\n', encoding="utf-8")
+    path.chmod(0o700)
+
+
+def test_command_with_spaces_in_interpreter_and_argument(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    python = tmp_path / "reader's python"
+    python.symlink_to(sys.executable)
+    monkeypatch.setattr(sys, "executable", str(python))
+    command = tmp_path / "test cli"
+    write_test_command(command, "import sys\nprint(sys.argv[1])")
+    result = subprocess.run(
+        [command, "two words"], capture_output=True, text=True, timeout=5, check=True
+    )
+    assert result.stdout.strip() == "two words"
 
 
 def consumer() -> Any:
@@ -159,8 +182,7 @@ def test_cli_command_does_not_block_the_consumer_workflow_deadline(tmp_path: Pat
     module = consumer()
     source_root = assets(tmp_path / "assets")
     slow_cli = tmp_path / "slow-mke"
-    slow_cli.write_text(f"#!{sys.executable}\nimport time\ntime.sleep(0.2)\nraise SystemExit(1)\n")
-    slow_cli.chmod(0o700)
+    write_test_command(slow_cli, "import time\ntime.sleep(0.2)\nraise SystemExit(1)\n")
     cfg = replace(config(module, tmp_path / "data", source_root), mke=slow_cli)
 
     async def execute() -> None:
@@ -212,11 +234,11 @@ def test_nonzero_internal_cli_retains_private_stdout_stderr(tmp_path: Path) -> N
     root = tmp_path / "data"
     root.mkdir()
     failing = tmp_path / "failing-cli"
-    failing.write_text(
-        f"#!{sys.executable}\nimport sys\nprint('cli diagnostic')\n"
-        "print('private cause',file=sys.stderr)\nraise SystemExit(7)\n"
+    write_test_command(
+        failing,
+        "import sys\nprint('cli diagnostic')\n"
+        "print('private cause',file=sys.stderr)\nraise SystemExit(7)\n",
     )
-    failing.chmod(0o700)
     cfg = replace(config(module, root, tmp_path), mke=failing)
     result = module.cli(cfg, "ingest", "selected.pdf", "--json")
     assert result.returncode == 7
@@ -267,11 +289,12 @@ def test_real_sdk_startup_failure_retains_stderr_and_phase_without_success(
 ) -> None:
     module = consumer()
     stub = tmp_path / "startup-failure-mke"
-    stub.write_text(
-        f"#!{sys.executable}\nimport sys\n"
-        "if 'mcp' in sys.argv:\n print('SDK startup cause',file=sys.stderr)\n raise SystemExit(1)\n"
+    write_test_command(
+        stub,
+        "import sys\n"
+        "if 'mcp' in sys.argv:\n"
+        " print('SDK startup cause',file=sys.stderr)\n raise SystemExit(1)\n",
     )
-    stub.chmod(0o700)
     cfg = replace(config(module, tmp_path / "data", assets(tmp_path / "assets")), mke=stub)
     with pytest.raises(ExceptionGroup, match="unhandled errors"):
         asyncio.run(module.run_case(cfg, "flow"))

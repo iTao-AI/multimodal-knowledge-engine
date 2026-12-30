@@ -5,6 +5,10 @@
 Search local documents and media, then follow each result back to its page or timestamp.
 MKE gives people and Agents the same traceable Evidence through the CLI and stdio MCP.
 
+[Reopen a sentence and compare original pages](./docs/how-to/revisit-evidence.md) ·
+Paste a whole note, inspect each quotation and pass on a correction with
+`mke revisit` in the current checkout.
+
 [Try the interactive Evidence tour (中文)](https://itao-ai.github.io/multimodal-knowledge-engine/) ·
 [Explore the Evidence workspace](./docs/evidence-workspace/index.html) ·
 [Run the offline Viewer example](./docs/how-to/view-compiled-library.md) ·

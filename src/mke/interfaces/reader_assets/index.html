@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原页核对 · MKE</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="note.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 3h15l7 7v19H5zM20 3v8h7M10 15h11M10 20h8"/></svg>
+    <strong>原页核对</strong> <span>MKE</span></div>
+  <div class="bar"><span class="live">本机资料库 · 打开时重读</span>
+    <button id="draft">写给下一班 · 0</button></div>
+</header>
+<main>
+  <div class="actions">
+    <form id="search">
+      <label for="query">字面查找</label>
+      <div class="bar"><input type="search" id="query" placeholder="输入原文里的几个字" autocomplete="off" required autofocus><button class="solid">查找</button></div>
+    </form>
+    <form id="paste">
+      <label for="note">从笔记接着读 · 可整张粘贴</label>
+      <div class="bar"><textarea rows="1" id="note" spellcheck="false" placeholder="自己的话和多条引文一起贴入" autocomplete="off" required></textarea><button id="reopen">重新打开</button></div>
+    </form>
+  </div>
+  <aside id="messages">
+    <span role="status" id="status"></span>
+    <textarea hidden id="fallback" readonly aria-label="可手动复制的笔记" rows="5"></textarea>
+  </aside>
+  <button id="returnNote" hidden>↩ 返回留条</button>
+  <section id="overview" hidden aria-labelledby="noteSummary">
+    <div class="title">
+      <div><p class="kicker">整张留条</p><h2 id="noteSummary" tabindex="-1"></h2></div>
+      <div class="bar"><button id="refreshNote">按当前库重读</button><button id="closeNote">收起并清除</button></div>
+    </div>
+    <p id="noteScope"></p>
+    <div class="overviewGrid">
+      <aside>
+        <h3>收到的文字 <small>未核对</small></h3>
+        <p id="words" dir="auto"></p>
+        <details><summary>查看原样留条和引用码</summary><pre id="verbatim" dir="auto"></pre></details>
+      </aside>
+      <div id="occurrences"></div>
+    </div>
+  </section>
+  <section id="intro">
+    <p class="kicker">阅读指引</p>
+    <h1>记得几个字，就能回到那一页。</h1>
+    <ol>
+      <li><b>从原词开始</b>字面查找会扫描本次获准的文本。打开整页，核对表头、勾选和页边说明。</li>
+      <li><b>带出处复制</b>直接复制命中句，也可在检索文本里划选。笔记含定位引用，不附整页图片。</li>
+      <li><b>下一次重读</b>整张粘贴留条，逐处看对读候选。打开原页，把选中的依据和自己的判断写给下一班。</li>
+    </ol>
+    <p>每次最多 16 处引用、64 KiB。只比对已入库文字，图形、改写或未读材料可能漏掉。</p>
+  </section>
+  <div id="desk" hidden>
+    <aside class="rail">
+      <h2 id="heading"></h2>
+      <p id="scope"></p>
+      <div id="results"></div>
+      <nav id="paging"><button id="prev">上一组</button><span id="count"></span><button id="next">下一组</button></nav>
+      <p id="limits">只查已入库文字。未读原件、图形、改写及范围外的例外可能漏掉。未命中也不能认定原句仍适用。</p>
+    </aside>
+    <section id="workspace" aria-label="原页与检索文本">
+      <div id="tools">
+        <button id="back">↩ 返回命中</button>
+        <button id="pin">选另一页对读</button>
+        <button id="related">查找共用片段</button>
+        <button id="diff" aria-pressed="false">标出画面差异</button>
+        <div class="zoom"><button id="out" aria-label="缩小">−</button><button id="fit">适宽</button><button id="in" aria-label="放大">＋</button></div>
+      </div>
+      <div id="tabs"><button id="tabLeft">引文页</button><button id="tabRight">对读页</button></div>
+      <div id="panes"><article id="left"></article><article id="right"></article></div>
+    </section>
+  </div>
+</main>
+<template id="sheet">
+  <div class="title"><div><small></small><h2></h2></div>
+    <div class="bar"><button class="pick">选正文</button><button class="add">加入留条</button><button class="copy solid">带出处复制</button></div>
+  </div>
+  <div class="quote"></div>
+  <div class="media">
+    <div class="paper"><div class="frame"></div></div>
+    <section class="reading">
+      <h3>检索文本 <span>可划选后复制 · 最多 512 字</span></h3>
+      <pre tabindex="0"></pre>
+      <details><summary>出处与版次</summary><dl></dl></details>
+    </section>
+  </div>
+</template>
+<dialog id="picker" aria-labelledby="pickTitle">
+  <div class="title"><h2 id="pickTitle">点一句正文加入留条</h2><button id="cancelPick">返回原页</button></div>
+  <p id="pickSource"></p>
+  <p>请读清标题下面的条件。要选半句、跨句或截取长段，请返回原页，在「检索文本」里划选后点「加入留条」。</p>
+  <div id="sentences"></div>
+  <button id="moreText">继续看下文</button>
+</dialog>
+<dialog id="composer" aria-labelledby="composeTitle">
+  <div class="title"><h2 id="composeTitle">写给下一班</h2><button id="resume">继续选页</button></div>
+  <label for="judgment">我的判断 <span>最多 2,000 字，建议写清日期、范围和待核之处</span></label>
+  <textarea id="judgment" rows="3" spellcheck="false" autocomplete="off" placeholder="例如，今晚只调整一楼的去向，二楼请另核。"></textarea>
+  <h3>将带走的原话和出处</h3>
+  <div id="chosen"></div>
+  <details id="rawNote">
+    <summary>查看将要复制的完整留条和引用码</summary>
+    <textarea aria-label="完整留条" id="preview" rows="7" readonly spellcheck="false"></textarea>
+  </details>
+  <p id="draftStatus" role="status"></p>
+  <div class="bar"><button id="sendNote" class="solid">复制整张留条</button><button id="clearDraft">清空草稿</button></div>
+  <p>只复制这里的文字和所选引用。请交给有权阅读的人。刷新或关闭网页会丢弃草稿。</p>
+</dialog>
+</body>
+</html>
