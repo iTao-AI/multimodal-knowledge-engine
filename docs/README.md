@@ -25,6 +25,7 @@ auditing implementation history.
 </details>
 
 - [Verify The Release](./how-to/verify-release.md)
+- [Reopen a whole note and compare original pages](./how-to/revisit-evidence.md)
 - [Getting Started](./tutorials/getting-started.md)
 - [Run The Local Product Proof](./how-to/run-local-product-proof.md)
 - [Run The Local Knowledge Proof](./how-to/run-local-knowledge-proof.md)
@@ -125,6 +126,8 @@ private planning notes do not belong in this repository.
 
 ## Current Decisions
 
+- [ADR-0018](./decisions/0018-evidence-revisit.md) defines the bounded local reader, historical
+  quotation lookup and comparison over explicitly supplied Evidence.
 - [ADR-0017](./decisions/0017-single-source-evidence-only-cli-ask.md) defines bounded first-page
   CLI Ask and ordinary SDK exact-read citation verification, with unchanged MCP inventory.
 - [ADR-0016](./decisions/0016-single-source-active-publication-search.md) defines single-Source

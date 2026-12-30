@@ -793,3 +793,85 @@ Catalog returns aggregates only; browse returns at most 256 page details with re
 ranges. A page filter bounds details but retains whole-document counts. Human output discloses
 scope and mixed-page limitations. Exact-read flags/schema/text/citations remain unchanged. See
 [Observe PDF Extraction Scope](../how-to/observe-pdf-extraction-scope.md).
+
+## Revisit
+
+Current checkout, one JSON object per invocation. Set the operator scope explicitly.
+Use either `--all-active` for all current Sources including future arrivals or one to 128
+distinct `--source-id ID` flags for only those Sources. A missing or inactive requested
+Source stops the operation. Source grants include exact published history via a bound
+reference. For finer grants use the [pure comparison import](contracts.md#quotation-comparison).
+
+```sh
+mke --db "$db" revisit --source-id "$src" --literal 扫码 --limit 2 --json
+mke --db "$db" revisit --source-id "$src" --reference - --json < note.txt
+mke --db "$db" revisit --all-active --listen --original-root "$pdf_directory"
+```
+
+`--literal` is case-sensitive substring matching in current stored text, one hit per Evidence.
+The `mke.literal.v1` response contains query, scope, hits, returned, available, next_offset and
+limitations. Each hit includes its native descriptor, name, exact selection, offsets, local
+reference and plain-text note. The suggested sentence surrounds the first occurrence.
+When `requires_selection=true` the sentence exceeds 512 characters. The text is a navigation
+preview, `note` is empty and the reference is for opening the page only. Choose a shorter
+exact span in the reader or use the Python operation with explicit bounds.
+Ranked Search and Ask retain their contracts. An empty unscoped ranked Search for up to
+three characters also suggests the literal route on stderr.
+
+`--reference` accepts the intact note, its final token, or `-` for stdin (4,096 characters).
+It returns the [same comparison object](contracts.md#quotation-comparison) as Python.
+For manual selections and older notes, preserve `original.text` and display omission markers
+outside it according to `selection_context`. Verified bytes establish file identity only.
+For either operation, use `--offset N --snapshot SHA` from the preceding response to continue.
+Exit 0 requires a schema-valid success within 128 KiB. Exit 1 reports `scope_too_large` or
+`revisit_unavailable` with cause, impact and next step. Usage errors exit 2.
+[Generated response schema](../../tests/fixtures/revisit-v1/cli-response-schema.json).
+
+`--listen` starts an interactive, temporary, local browser session only. Open the emitted
+loopback URL on this machine and stop with Ctrl+C. Source scope and the permitted directory
+are set at launch. See [reader instructions and limits](../how-to/revisit-evidence.md).
+
+## Whole note
+
+Use the installed CLI with the same explicit Source grants as [Revisit](#revisit).
+Pass UTF-8 on stdin only. The operator must be allowed to read each granted Source including
+published history. Older builds do not provide this action.
+
+```sh
+mke --db "$db" revisit --source-id "$first" --source-id "$second" --note - --json < handoff.txt
+```
+
+A [closed success schema](../../tests/fixtures/revisit-v1/note-response-schema.json) describes
+`mke.note.v1`. Process exit 0 means at least one occurrence and no detected gap or mismatch.
+Exit 3 also returns a note result. Inspect every item even when some could not be resolved.
+Exit 1 returns the ordinary reader error, or `problem=note_too_large` with
+`next_step=split_note` for an over-budget note. Usage errors exit 2.
+Input is at most 65,536 bytes and 16 occurrences including duplicates, output at most 1 MiB.
+Split at complete citation boundaries. There is no truncated success.
+
+- `total`, `resolved` and `needs_attention` count occurrences. A mismatch is both resolvable
+  and in need of attention. Zero occurrences requires review. `single` identifies a strict
+  standalone token or intact copy. Surrounding prose is always unverified and never echoed.
+- `boundary` and `scope` describe the selected active Sources, record count, bytes, limits and
+  active descriptor fingerprint for this read. Only the per-item snapshot can continue a comparison.
+- `items` follow paste order. `position` and `line` start at one. CRLF and CR are normalized
+  to LF. Recognized markers are `mke` followed by decimal digits and a dot. Only complete
+  canonical `mke1.` references can resolve. A standalone copied locator line missing the code
+  immediately below it also gets a slot. Destroying both markers leaves ordinary prose.
+- An `unavailable` item returns only status and position fields. No distinction is made between
+  missing, broken, foreign and unauthorized material. A `resolved` item includes the independently
+  derived `citation`, `selection_context`, active or historical `state`, and `duplicate_of`
+  (first position of this token, otherwise null). `presentation` is `exact` for a matching copy
+  including legacy formatting, `mismatch` for recognizable differing quotation or locator markup,
+  or `unverified` when only the code can be checked. This is a structural check only.
+- Each resolved item returns the first two `candidates` when available, `available`,
+  `next_offset` and its comparison `snapshot`. Candidate fields extend the ordinary comparison
+  with a leaf name, local reference and reusable `note`. Empty note and null quotation require
+  manual selection. Use only deliberately selected nonempty `citation.note` or candidate
+  `note` values to compose another note. Never use the match or excerpt as a quotation.
+
+For another page of candidates, feed that item's `citation.reference` to the existing
+`--reference - --offset N --snapshot SHA --json` under the same Source grants. Use its
+`next_offset` and item snapshot. Restart from the whole note on a changed comparison.
+An intact reference checks stored Evidence. Neither file identity nor applicability follows.
+See the [local exercise](../how-to/revisit-evidence.md) and [decision](../decisions/0018-evidence-revisit.md).

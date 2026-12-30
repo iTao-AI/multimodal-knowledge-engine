@@ -5,6 +5,9 @@
 检索文档与媒体等本地原始资料，再沿每条结果回到对应页码或时间戳。MKE 通过 CLI 和 stdio MCP
 为读者与 Agent 提供同一套可追溯证据。
 
+[从「扫码」回到原页，核对后来才到的例外](./docs/how-to/revisit-evidence.md) ·
+当前源码的 `mke revisit` 支持整张粘贴留条，逐处对读原页，再带上选中的依据写给下一班。
+
 [体验引用溯源与失败回放](https://itao-ai.github.io/multimodal-knowledge-engine/) ·
 [浏览证据工作台](./docs/evidence-workspace/index.html) ·
 [运行离线 Viewer 样例](./docs/how-to/view-compiled-library.md) ·

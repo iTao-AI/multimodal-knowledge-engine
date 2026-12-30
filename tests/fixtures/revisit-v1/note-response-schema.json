@@ -1,0 +1,605 @@
+{
+  "$defs": {
+    "EvidenceDescriptorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "content_fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Content Fingerprint",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "evidence_text_sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Evidence Text Sha256",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/LocatorV1"
+        },
+        "original_utf8_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Original Utf8 Bytes",
+          "type": "integer"
+        },
+        "publication_id": {
+          "title": "Publication Id",
+          "type": "string"
+        },
+        "publication_revision": {
+          "exclusiveMinimum": 0,
+          "title": "Publication Revision",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_id",
+        "content_fingerprint",
+        "publication_id",
+        "publication_revision",
+        "run_id",
+        "locator",
+        "evidence_text_sha256",
+        "original_utf8_bytes"
+      ],
+      "title": "EvidenceDescriptorV1",
+      "type": "object"
+    },
+    "Hit": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceDescriptorV1"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "query": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "reference": {
+          "pattern": "^mke1\\.[A-Za-z0-9_-]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "requires_selection": {
+          "title": "Requires Selection",
+          "type": "boolean"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "query",
+        "start",
+        "end",
+        "text",
+        "name",
+        "reference",
+        "note",
+        "requires_selection"
+      ],
+      "title": "Hit",
+      "type": "object"
+    },
+    "LocatorV1": {
+      "discriminator": {
+        "mapping": {
+          "page": "#/$defs/PageLocatorV1",
+          "timestamp_ms": "#/$defs/TimestampLocatorV1"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PageLocatorV1"
+        },
+        {
+          "$ref": "#/$defs/TimestampLocatorV1"
+        }
+      ]
+    },
+    "NoteCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "selection",
+            "query"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceDescriptorV1"
+        },
+        "excerpt": {
+          "maxLength": 624,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "overlap": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Overlap",
+          "type": "string"
+        },
+        "query_hit": {
+          "title": "Query Hit",
+          "type": "boolean"
+        },
+        "quotation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quotation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference": {
+          "title": "Reference",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "quotation",
+        "evidence",
+        "start",
+        "overlap",
+        "basis",
+        "query_hit",
+        "excerpt",
+        "name",
+        "reference",
+        "note"
+      ],
+      "title": "NoteCandidate",
+      "type": "object"
+    },
+    "PageLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "page",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "exclusiveMinimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "PageLocatorV1",
+      "type": "object"
+    },
+    "Quotation": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "Quotation",
+      "type": "object"
+    },
+    "Resolved": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Available",
+          "type": "integer"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/NoteCandidate"
+          },
+          "maxItems": 2,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "citation": {
+          "$ref": "#/$defs/Hit"
+        },
+        "duplicate_of": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duplicate Of"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "next_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Offset"
+        },
+        "position": {
+          "minimum": 1,
+          "title": "Position",
+          "type": "integer"
+        },
+        "presentation": {
+          "enum": [
+            "exact",
+            "mismatch",
+            "unverified"
+          ],
+          "title": "Presentation",
+          "type": "string"
+        },
+        "selection_context": {
+          "$ref": "#/$defs/SelectionContext"
+        },
+        "snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "historical_only"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "status": {
+          "const": "resolved",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "line",
+        "status",
+        "duplicate_of",
+        "presentation",
+        "citation",
+        "selection_context",
+        "state",
+        "snapshot",
+        "candidates",
+        "available",
+        "next_offset"
+      ],
+      "title": "Resolved",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {
+          "maximum": 8388608,
+          "minimum": 8388608,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "max_records": {
+          "maximum": 2000,
+          "minimum": 2000,
+          "title": "Max Records",
+          "type": "integer"
+        },
+        "scanned": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Scanned",
+          "type": "integer"
+        },
+        "snapshot": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Snapshot",
+          "type": "string"
+        },
+        "sources": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Sources",
+          "type": "integer"
+        },
+        "utf8_bytes": {
+          "maximum": 8388608,
+          "minimum": 0,
+          "title": "Utf8 Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot",
+        "sources",
+        "scanned",
+        "utf8_bytes",
+        "max_records",
+        "max_bytes"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "SelectionContext": {
+      "additionalProperties": false,
+      "properties": {
+        "clipped": {
+          "title": "Clipped",
+          "type": "boolean"
+        },
+        "clipped_after": {
+          "title": "Clipped After",
+          "type": "boolean"
+        },
+        "clipped_before": {
+          "title": "Clipped Before",
+          "type": "boolean"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "omitted_after": {
+          "title": "Omitted After",
+          "type": "boolean"
+        },
+        "omitted_before": {
+          "title": "Omitted Before",
+          "type": "boolean"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 704,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text",
+        "omitted_before",
+        "omitted_after",
+        "clipped",
+        "clipped_before",
+        "clipped_after"
+      ],
+      "title": "SelectionContext",
+      "type": "object"
+    },
+    "TimestampLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "timestamp_ms",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "TimestampLocatorV1",
+      "type": "object"
+    },
+    "Unavailable": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "position": {
+          "minimum": 1,
+          "title": "Position",
+          "type": "integer"
+        },
+        "status": {
+          "const": "unavailable",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "line",
+        "status"
+      ],
+      "title": "Unavailable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "boundary": {
+      "enum": [
+        "selected_sources",
+        "all_active"
+      ],
+      "title": "Boundary",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Resolved"
+          },
+          {
+            "$ref": "#/$defs/Unavailable"
+          }
+        ]
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "max_bytes": {
+      "const": 65536,
+      "title": "Max Bytes",
+      "type": "integer"
+    },
+    "max_occurrences": {
+      "const": 16,
+      "title": "Max Occurrences",
+      "type": "integer"
+    },
+    "needs_attention": {
+      "title": "Needs Attention",
+      "type": "integer"
+    },
+    "resolved": {
+      "title": "Resolved",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "mke.note.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    },
+    "single": {
+      "title": "Single",
+      "type": "boolean"
+    },
+    "total": {
+      "maximum": 16,
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "single",
+    "total",
+    "resolved",
+    "needs_attention",
+    "items",
+    "boundary",
+    "scope",
+    "max_bytes",
+    "max_occurrences",
+    "limitations"
+  ],
+  "title": "NoteResult",
+  "type": "object"
+}

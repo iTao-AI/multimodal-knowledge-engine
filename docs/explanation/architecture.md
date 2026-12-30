@@ -419,3 +419,13 @@ before emitting one bounded receipt. Publication or descriptor changes fail clos
 `evidence_found` is stored lexical matching, not semantic answer verification. See
 [ADR-0017](../decisions/0017-single-source-evidence-only-cli-ask.md) and the
 [CLI/SDK walkthrough](../how-to/ask-within-one-source.md).
+
+## Quotation reader
+
+[ADR-0018](../decisions/0018-evidence-revisit.md) adds a read-only local session. The
+operator chooses the Source scope and original directory. Each request takes a bounded
+SQLite snapshot without invoking migration, Run recovery or a second writer. A historical
+quotation can be resolved by exact bound identity while candidates come from the scoped
+active view. Only verified source bytes can produce a page image. The temporary loopback
+UI has no general file, ingest or hosted service endpoint. The application and CLI reuse
+the [pure scoped comparison](../reference/contracts.md#quotation-comparison).

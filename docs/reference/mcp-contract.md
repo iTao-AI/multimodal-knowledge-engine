@@ -314,3 +314,19 @@ and inactive candidates are not returned. CLI uses these same adapters under one
 
 See [the standalone mixed-PDF/transcript walkthrough](../how-to/discover-and-read-sources.md) and
 [ADR-0014](../decisions/0014-source-discovery-and-browsing.md).
+
+## Revisit from a native consumer
+
+The [comparison example](../how-to/revisit-evidence.md) leaves the fifteen native tools
+unchanged. A trusted owner can discover permitted Sources with `list_sources_v1`.
+Consumers with narrower grants start with explicit authorized Source/Publication pairs.
+Use `browse_source_evidence_v1` and `read_evidence_v1` under the same validated authority,
+verify each descriptor and complete byte sequence, and pass only permitted records to
+[compare](contracts.md#quotation-comparison). Native authority metadata is Library-wide.
+Keep it with the trusted owner. The comparison snapshot and counts use only supplied
+Evidence. A consumer without Library-wide access should receive verified rows from the
+owner and should never be handed the owner's raw MCP session.
+
+For a plain note containing several Library references, an authorized local operator can use
+[the note CLI](cli.md#whole-note). The native tools and their grant boundaries are unchanged.
+Never send a note's free text to a model to parse these references.

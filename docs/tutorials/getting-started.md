@@ -1,5 +1,9 @@
 # Getting Started
 
+For a short exact term, a copied quotation or a whole note, try the
+[local original-page reader](../how-to/revisit-evidence.md) in this checkout.
+It includes a cold-start example and a bounded Agent workflow.
+
 The primary local stdio MCP Agent path is three steps: call `search_library_v2` with the native
 `{"request": ...}` envelope; branch on `complete|more_available|capped` and follow only the opaque
 `next_cursor`; then call `read_evidence_v1`, concatenate by `offset_bytes`, and verify
